@@ -1,3 +1,5 @@
+<p align="center"><img src="src/assets/logo.svg" alt="Logo do HortiControle" width="260"></p>
+
 <h1 align="center">🥬 HortiControle: telas</h1>
 
 <p align="center">Interface web do sistema de gestão para uma empresa de hortifrúti.</p>
