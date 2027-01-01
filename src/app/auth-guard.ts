@@ -38,9 +38,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
   public handleAuthError(error: HttpErrorResponse): boolean {
     if (error.status === 401) {
       console.log("Token expirado, redirecionando para login...");
-      this.router.navigate(['/login']).then(() => {
-        window.location.reload(); 
-      });
+      this.authService.fazerLogout();
       return false;
     }
     return true;
