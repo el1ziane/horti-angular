@@ -1,6 +1,6 @@
 import 'zone.js';
 
-import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { enableProdMode, importProvidersFrom } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -35,7 +35,7 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
     providers: [
       provideAnimations(),
-      provideHttpClient(),
+      provideHttpClient(withInterceptorsFromDi()),
 
     {
       provide: HTTP_INTERCEPTORS,
@@ -47,7 +47,6 @@ bootstrapApplication(AppComponent, {
        // { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
           { provide: MAT_DATE_LOCALE, useValue: 'pt-BR' },
 
-       // provideHttpClient(withInterceptorsFromDi()),
         provideAnimations()
     ]
 })
